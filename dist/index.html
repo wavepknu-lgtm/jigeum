@@ -335,7 +335,8 @@
     .exam-guide { width: 100%; }
     .exam-guide .research-frame { aspect-ratio: 16 / 9; }
     .exam-credits dl, .exam-credits dd { margin: 0; }
-    .exam-credits ul { margin: .25rem 0 0; padding-left: 1.15rem; }
+    .exam-credits ul { margin: .25rem 0 0; padding-left: 1.15rem; columns: 2 11rem; column-gap: 1.75rem; }
+    .exam-credits li { break-inside: avoid; }
     .exam-credits dt { font-weight: 700; }
     .exam-credits dd + dt { margin-top: .75rem; }
     @media (max-width: 760px) {
