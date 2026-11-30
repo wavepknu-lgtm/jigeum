@@ -331,6 +331,9 @@
     .exam-layout { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); align-items: start; gap: 1rem; margin-top: 1rem; }
     .exam-demo .personal-viewport { height: clamp(25rem, 72svh, 42rem); }
     .exam-credits { margin-top: 0; }
+    .exam-sidebar { display: grid; gap: 1rem; min-width: 0; }
+    .exam-guide { width: 100%; }
+    .exam-guide .research-frame { aspect-ratio: 16 / 9; }
     .exam-credits dl, .exam-credits dd { margin: 0; }
     .exam-credits ul { margin: .25rem 0 0; padding-left: 1.15rem; }
     .exam-credits dt { font-weight: 700; }
@@ -751,6 +754,7 @@
         </div>
         <p class="hackathon-demo-footer"><a href="https://social-work-exam-practice.vercel.app/" target="_blank" rel="noopener noreferrer">앱을 새 탭에서 열기</a></p>
       </section>
+      <div class="exam-sidebar">
       <section class="personal-reasons exam-credits" aria-labelledby="exam-credits-title">
         <h2 id="exam-credits-title">역할 분담</h2>
         <dl>
@@ -771,6 +775,17 @@
           </dd>
         </dl>
       </section>
+      <figure class="research-figure exam-guide" aria-label="사회복지사 1급 앱 사용방법 슬라이드">
+        <div class="research-media">
+          <a class="research-frame" href="exam-guide/slide-1.png" target="_blank" rel="noopener">
+            <img src="exam-guide/slide-1.png" alt="앱 사용방법 1쪽" loading="lazy">
+          </a>
+          <button type="button" data-photo-step="-1" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-photo-step="1" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <figcaption class="research-caption" aria-live="polite">앱 사용방법 (1 / 8)</figcaption>
+      </figure>
+      </div>
     </div>
     <nav class="variety-pager" aria-label="이전 및 다음 바이브코딩 활동">
       <a href="#activities-vibe-personal" rel="prev" aria-label="이전 활동, 개인 웹페이지 제작"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
@@ -873,6 +888,12 @@
       {src: "nutri/slide-2.png", title: "뉴트리아일랜드", alt: "뉴트리아일랜드 발표 자료 두 번째 슬라이드"},
       {src: "nutri/slide-5.png", title: "뉴트리아일랜드", alt: "뉴트리아일랜드 발표 자료 세 번째 슬라이드"}
     ]);
+
+    setupPhotoGallery(document.querySelector(".exam-guide"), Array.from({length: 8}, (_, index) => ({
+      src: `exam-guide/slide-${index + 1}.png`,
+      title: "앱 사용방법",
+      alt: `앱 사용방법 ${index + 1}쪽`
+    })));
 
     const photoViewer = document.querySelector(".activity-photo-viewer");
     const enlargedPhoto = photoViewer.querySelector("img");
