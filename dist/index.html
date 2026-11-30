@@ -330,6 +330,11 @@
     .personal-reasons li + li { margin-top: .25rem; }
     .exam-layout { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); align-items: start; gap: 1rem; margin-top: 1rem; }
     .exam-demo .personal-viewport { height: clamp(25rem, 72svh, 42rem); }
+    @media (min-width: 761px) {
+      #activities-vibe-exam .exam-layout { align-items: stretch; }
+      #activities-vibe-exam .personal-viewport { position: relative; height: auto; }
+      #activities-vibe-exam .personal-viewport iframe { position: absolute; inset: 0; }
+    }
     .exam-credits { margin-top: 0; }
     .exam-sidebar { display: grid; gap: 1rem; min-width: 0; }
     .exam-guide { width: 100%; }
